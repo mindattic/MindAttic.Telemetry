@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "Tune your game on real play, not guesses.",
+  "summary": "MindAttic.Telemetry records every turn, every state change and every \"this happened\" moment of a game session into one crash-safe, append-only NDJSON file, then reads it back as flat rows ready for pandas or ML.",
+  "pitchTitle": "Ask real questions of real play",
+  "pitch": [
+    "What is the right heal-to-damage ratio? Where do players actually lose? Balance questions like these deserve data, not hunches. MindAttic.Telemetry gives a game four calls, `Begin`, `RecordTurn`, `RecordEvent` and `FinishAsync`, and turns every run into a replayable record you can analyse later.",
+    "Each session is one append-only file with one JSON object per line, flushed as it is written. Because every line on disk is independently valid, a crash loses nothing already recorded. The next launch finds the abandoned file with a simple file-lock probe, closes it with a `recovered` marker and moves on. No background service, no agent, nothing to install.",
+    "It never forces a universal event shape on you. A tactics RPG's turn looks nothing like a platformer's, so you pass the before, command, events and after objects your rules engine already produces, verbatim. On the analysis side, `TelemetryReader.Flatten` explodes every event, standalone or inside a turn, into one flat row.",
+    "It was extracted and genericized from a MindAttic tactics game's battle recorder, which was already tuning real balance decisions from this data before this library existed."
+  ],
+  "audience": [
+    { "title": "Game designers tuning balance", "text": "Answer balance questions from recorded runs instead of play-test impressions." },
+    { "title": "Unity developers", "text": "Drop in a Unity 6 package with static `TelemetryUnity` calls that run in editor and development builds by default." },
+    { "title": ".NET developers", "text": "Record sessions from any .NET app in-process with a dependency-free library." },
+    { "title": "Data analysts", "text": "Load sessions straight into pandas with `read_json(lines=True)`, or iterate records from C#." }
+  ],
+  "features": [
+    { "title": "One file per session", "text": "`SessionStart`, then `Turn` and `Event` lines, then `SessionEnd`: every record is `{seq, kind, atUtc, name, payload}` in plain NDJSON." },
+    { "title": "Crash-safe by construction", "text": "Every line is flushed and independently valid. A session that finishes cleanly is renamed from `.ndjson.tmp` to `.ndjson`; the rename is the clean-finish signal." },
+    { "title": "Automatic orphan recovery", "text": "The next `Telemetry.Begin` sweeps for abandoned `.tmp` files nobody still holds open, appends a `{\"recovered\":true}` end record and renames them." },
+    { "title": "Your shapes, verbatim", "text": "Full before/command/accepted/events/after turns from any event-sourced rules engine, or lightweight named events like `shop.purchase`, with whatever serializable data you already have." },
+    { "title": "Reader and flattener", "text": "`TelemetryReader.Read` streams typed records with JSON payloads; `TelemetryReader.Flatten` gives one flat row per event for analysis and ML." },
+    { "title": "Reproducible runs", "text": "Sessions record the game id, app and content version, seed and tags, so a run can be reconstructed by re-simulating it in your own deterministic engine." },
+    { "title": "Unity package included", "text": "`com.mindattic.telemetry` wraps the core for Unity 6 on any platform, with consistent camelCase member names and verbatim dictionary keys in both builds." },
+    { "title": "No dependencies, no services", "text": "The core targets netstandard2.1 and net10.0 with no third-party packages. Writes are synchronous file appends: nothing to detach and nothing to run in the background." },
+    { "title": "Bring your own logging", "text": "Problems such as a payload the serializer rejects go to an `ITelemetryLog` sink that a host bridges to `ILogger`, Unity's `Debug.Log` or anything else; a Trace-based sink is built in." }
+  ],
+  "stepsTitle": "Four calls to a replayable run",
+  "steps": [
+    { "title": "Begin", "text": "Start a session when a battle, level or run starts, with its seed, version and tags." },
+    { "title": "Record", "text": "Call `RecordTurn` after each command your rules engine applies, and `RecordEvent` for anything else worth knowing." },
+    { "title": "Finish", "text": "Pass the game's own outcome to `Finish`; the file is closed and marked clean." },
+    { "title": "Analyse", "text": "Flatten sessions into rows and chart, query or train on them offline." }
+  ],
+  "quickstart": {
+    "title": "Record a session from any .NET app",
+    "text": "The same calls are available in Unity through `TelemetryUnity`.",
+    "lang": "csharp",
+    "code": "var session = Telemetry.Begin(new TelemetryOptions { AppName = \"MyApp\", AppVersion = \"1.4.0\" }, \"MyApp\");\nsession.RecordEvent(\"level.start\", new TelemetryData { [\"level\"] = 3 });\nawait session.FinishAsync(new { completed = true });\n\n// later, offline:\nvar rows = TelemetryReader.Flatten(path).ToList();"
+  },
+  "stack": ["C#", ".NET 10", "netstandard2.1", "Unity 6", "NDJSON"],
+  "ecosystem": {
+    "text": [
+      "MindAttic.Telemetry is the family's game-data recorder. GridGame.Unity consumes its Unity package through a local `file:` path, and its analysis output feeds balance decisions in MindAttic games.",
+      "It sits beside MindAttic.Media.Capture as the other half of observing a game: Capture records what the screen showed, Telemetry records what the rules engine did."
+    ],
+    "related": [
+      { "name": "GridGame.Unity", "text": "The Unity game that records with it" },
+      { "name": "MindAttic.Media.Capture", "text": "Records the screen while Telemetry records the rules" }
+    ]
+  },
+  "status": {
+    "stage": "Core complete",
+    "headline": "The core is hardened; the Unity plugin is catching up",
+    "text": "Sessions, the NDJSON writer, orphan recovery and the reader and flattener are done and hardened. The last step to 1.0 is refreshing the DLL vendored into the Unity package and proving a GridGame session reads back with `TelemetryReader.Flatten`.",
+    "milestone": "MindAttic.Telemetry 1.0: the Unity package at parity with the core."
+  },
+  "callToAction": "Start recording real play"
+}
