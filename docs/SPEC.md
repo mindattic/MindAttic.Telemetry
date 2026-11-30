@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` MindAttic.Telemetry owns the **telemetry** concern: game sessions are recorded through it, nowhere else.
+
 MindAttic.Telemetry records raw, replayable turn and event telemetry for MindAttic games as one crash-safe,
 append-only NDJSON file per session, from .NET or Unity, and reads it back as flat rows for balance analysis. The
 finished product is version 1.0 with the Unity package running the same hardened core as the .NET build, proven by
@@ -50,7 +52,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   sessions into flat rows.
 - **S1.2.2 Unity package** — M.TELE-T18 — built. As a Unity game, the package writes the same file shape as .NET.
 
-### E2. Unity plugin parity — M.TELE-T30 — MS-65
+### E2. Unity games record telemetry — M.TELE-T30 — MS-65
 #### F2.1 Plugin refresh — M.TELE-T31 — MS-65
 - **M.TELE-T32** — MS-65. As a Unity game, the plugin DLL and XML are rebuilt from current source by
   `tools/update-unity-plugin.ps1`, carrying the T28 and T29 fixes. Acceptance: given the refreshed DLL, when an
@@ -66,6 +68,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   into the game (M.TELE-LAW-2); the plugin follows source (M.TELE-LAW-4).
 
 ## 6. Interfaces and dependencies
+Platform concerns it uses (`docs/ECOSYSTEM.md`): none; it depends on no other MindAttic repo. Its Unity package ships beside the engine kits (Unity.Shared).
 - Consumer: GridGame.Unity, through a `file:` package path and the plugin DLL.
 
 ## 7. Release sequence
@@ -75,3 +78,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, overview, code and ticket history; M.TELE-T36 seated under F2.2 | MAT-T397 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed, 0 buckets, 0 requires added, 0 platform re-points | MAT-T465 |
