@@ -22,6 +22,10 @@ before this repo existed.
 | `MindAttic.Telemetry` | netstandard2.1; net10.0 | Core: sessions, NDJSON writer, orphan recovery, reader/flattener. No third-party dependencies (Unity consumes the netstandard2.1 build). |
 | `com.mindattic.telemetry` (Unity) | Unity 6, any platform | `TelemetryUnity.Begin/RecordTurn/RecordEvent/Finish`; editor and development builds only by default. |
 
+## Scope
+
+The complete product, built and planned, is specified in [docs/SPEC.md](SPEC.md); the current finish line is [docs/RELEASE.md](RELEASE.md). MindAttic.Telemetry 1.0 with the Unity plugin at parity (MS-65) is the finished library.
+
 ## How it works
 
 Everything is one **session**: a single append-only NDJSON (newline-delimited JSON) file, one record per

@@ -55,3 +55,14 @@ _Nothing recorded yet._
 | M.TELE-T32 | 2026-11-27 | chore | open | Run tools/update-unity-plugin.ps1 so unity/com.mindattic.telemetry/Runtime/Plugins/MindAttic.Telemetry.dll (and .xml) carry the M.TELE-T28 orphan-sweep and M.TELE-T29 RecordTurn fixes; the DLL was last refreshed in bb9829c, before them | — |
 | M.TELE-T33 | 2026-11-27 | feature | open | GridGame records a session with the refreshed plugin | — |
 | M.TELE-T34 | 2026-11-27 | chore | open | After the plugin refresh, run one GridGame.Unity editor battle and confirm a .ndjson session lands under R:\Telemetry\GridGameGaiden with SessionStart, Turn and SessionEnd lines that TelemetryReader.Flatten reads; record the path in --ref | — |
+| M.TELE-T35 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | ef359e9 |
+| M.TELE-T36 | 2026-11-29 | chore | open | COORDINATE: point MindAttic.Telemetry's references to GridGame.Unity (and GridGame.Studio, Assets/GridGame, the package id if changed) at the new Convergence names | — |
+| M.TELE-T37 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| M.TELE-T38 | 2026-11-30 | feature | closed | Built: Session telemetry | built: see docs/SPEC.md |
+| M.TELE-T39 | 2026-11-30 | feature | closed | One crash-safe NDJSON file per session | built |
+| M.TELE-T40 | 2026-11-30 | feature | closed | As a game, Telemetry.Begin opens <root>\<AppName>\<date>_<id>\<id>.ndjson.tmp under R:\Telemetry (Documents fallback) and writes SessionStart | built: src/MindAttic.Telemetry/Telemetry.cs |
+| M.TELE-T41 | 2026-11-30 | feature | closed | As a game, RecordTurn and RecordEvent write my own DTOs as flushed, independently valid JSON lines | built: TelemetrySession.cs |
+| M.TELE-T42 | 2026-11-30 | feature | closed | As an analyst, FinishAsync writes SessionEnd and renames .tmp to .ndjson so a finished session is recognisable | built: TelemetrySession.FinishAsync |
+| M.TELE-T43 | 2026-11-30 | feature | closed | As a game, the next Begin closes any abandoned .tmp with a recovered SessionEnd | built: TelemetryMaintenance.RecoverOrphans, bb9829c |
+| M.TELE-T44 | 2026-11-30 | feature | closed | Read back and record from Unity | built |
+| M.TELE-T45 | 2026-11-30 | feature | closed | As an analyst, TelemetryReader.Read/Flatten turns sessions into flat rows (pandas read_json lines=True) | built: TelemetryReader.cs |

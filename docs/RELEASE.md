@@ -32,6 +32,7 @@ Unity recorder, and a reader that flattens sessions for analysis.
 One epic only: the core is done; parity in the consumer is the whole remaining gap.
 
 ## 5. Out of scope (not before this milestone)
+Permanent exclusions are listed in `docs/SPEC.md` §2.2 (Never in the product); the whole product, built and planned, is in `docs/SPEC.md`.
 - Re-simulation or replay tooling.
 - A background agent, service or encoder.
 - Dashboards and analysis tooling beyond `TelemetryReader`.
@@ -45,3 +46,4 @@ One epic only: the core is done; parity in the consumer is the whole remaining g
 - 2026-11-27 — charter drafted from README, git log and tickets; Legion vote: **Approve**, 9/9 voters, plurality
   quorum reached, consensus 1.0, no dissent.
 - Triage: 4 open → done 1 (T10), duplicate 0, wont-do 3 (T8, T9, T24), kept 0, new tasks 2 (T32, T34).
+- 2026-11-30 — MAT-T360 consolidation: 6 open → done 0, superseded 0, wont-do 0, kept 6 (M.TELE-T36, the GridGame rename follow-up, seated under M.TELE-T33); spec: built 7, active 3, next milestones 0 stories. MS-65 is the finished product.
