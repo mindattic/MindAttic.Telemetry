@@ -59,15 +59,17 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   `TelemetryReader.Read`/`Flatten`, proving the on-disk session format both features share. Evidence: 57ff529.
 
 ### E2. Unity games record telemetry — M.TELE-T30 — MS-65
-#### F2.1 Plugin refresh — M.TELE-T31 — MS-65
-- **M.TELE-T32** — MS-65. As a Unity game, the plugin DLL and XML are rebuilt from current source by
+#### F2.1 Plugin refresh — M.TELE-T31 — built
+- **M.TELE-T32** — built. As a Unity game, the plugin DLL and XML are rebuilt from current source by
   `tools/update-unity-plugin.ps1`, carrying the T28 and T29 fixes. Acceptance: given the refreshed DLL, when an
-  orphan sweep hits an inaccessible folder, then `Begin` logs and continues.
+  orphan sweep hits an inaccessible folder, then `Begin` logs and continues. Evidence: f1b83aa.
 #### F2.2 Consumer verification — M.TELE-T33 — MS-65
-- **M.TELE-T34** — MS-65. As the owner, one GridGame.Unity editor battle with the refreshed plugin leaves a
-  `.ndjson` under `R:\Telemetry\GridGameGaiden` that `TelemetryReader.Flatten` reads.
-- **M.TELE-T36** — MS-65. As the maintainer, Telemetry's references to GridGame.Unity follow its rename to the
-  Convergence names (related to GG-T2261).
+- **M.TELE-T34** — MS-65, blocked on GG-T2261 (Telemetry needs the renamed path before it can battle-test it) and
+  an owner-only step (an interactive Unity Editor session). As the owner, one GridGame.Unity editor battle with the
+  refreshed plugin leaves a `.ndjson` under `R:\Telemetry\GridGameGaiden` that `TelemetryReader.Flatten` reads.
+- **M.TELE-T36** — MS-65, blocked on GridGame.Unity's own rename (GG-T2260/GG-T2261, both still open): there is no
+  Convergence name yet to point these references at. As the maintainer, Telemetry's references to GridGame.Unity
+  follow its rename to the Convergence names (related to GG-T2261).
 - **Membrane** — M.TELE-T47 — MS-65. After references follow the Convergence rename (T36), one GridGame.Unity
   editor battle against the refreshed plugin (T34) writes a Flatten-readable `.ndjson` under GridGameGaiden,
   proving the feature end to end.
