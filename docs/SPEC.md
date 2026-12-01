@@ -50,7 +50,13 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 #### F1.2 Reading and Unity — M.TELE-T44 — built
 - **S1.2.1 Reader flattens sessions** — M.TELE-T45 — built. As an analyst, `TelemetryReader.Read/Flatten` turns
   sessions into flat rows.
-- **S1.2.2 Unity package** — M.TELE-T18 — built. As a Unity game, the package writes the same file shape as .NET.
+- **S1.2.2 Unity package** — M.TELE-T48 — built. As a Unity game, `TelemetryUnity.Begin/RecordTurn/RecordEvent/Finish`
+  writes the same file shape as .NET, via `NewtonsoftTelemetryJson`/`UnityTelemetryLog` and the netstandard2.1
+  `IsExternalInit` polyfill. Evidence: 57ff529; dictionary-key and session-handling fix M.TELE-T18 (bb9829c).
+- **Membrane** — M.TELE-T49 — built. `Directory.Build.props` compiles Recording (F1.1) and Reading and Unity (F1.2)
+  under one set of language rules, and `TelemetrySessionTests.cs` drives `Telemetry.Begin` through
+  `RecordTurn`/`RecordEvent`/`FinishAsync`/orphan-recovery and reads the result back with
+  `TelemetryReader.Read`/`Flatten`, proving the on-disk session format both features share. Evidence: 57ff529.
 
 ### E2. Unity games record telemetry — M.TELE-T30 — MS-65
 #### F2.1 Plugin refresh — M.TELE-T31 — MS-65
@@ -62,6 +68,11 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   `.ndjson` under `R:\Telemetry\GridGameGaiden` that `TelemetryReader.Flatten` reads.
 - **M.TELE-T36** — MS-65. As the maintainer, Telemetry's references to GridGame.Unity follow its rename to the
   Convergence names (related to GG-T2261).
+- **Membrane** — M.TELE-T47 — MS-65. After references follow the Convergence rename (T36), one GridGame.Unity
+  editor battle against the refreshed plugin (T34) writes a Flatten-readable `.ndjson` under GridGameGaiden,
+  proving the feature end to end.
+- **Membrane (epic)** — M.TELE-T46 — MS-65. The refreshed plugin (F2.1) is loaded by GridGame (F2.2) so one real
+  battle writes Flatten-readable `.ndjson`, proving Unity telemetry end to end.
 
 ## 5. Non-functional requirements
 - Core is dependency-free and `netstandard2.1` for Unity (M.TELE-LAW-3); append-only (M.TELE-LAW-1); never throws
@@ -78,4 +89,5 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none; it depends on no other Mi
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, overview, code and ticket history; M.TELE-T36 seated under F2.2 | MAT-T397 |
+| 2026-11-30 | Build-up comb (MAT-T484): S1.2.2 repointed to its real built story M.TELE-T48 (Unity package authoring); the Session telemetry epic's built membrane (M.TELE-T49) and the Unity-games epic's and feature's membranes (M.TELE-T46, M.TELE-T47) added | M.TELE-T49 |
 | 2026-11-30 | MAT-T462 single-source pass: 1 renamed, 0 buckets, 0 requires added, 0 platform re-points | MAT-T465 |
