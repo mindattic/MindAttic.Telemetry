@@ -10,3 +10,10 @@ TestResults/
 
 .claude/quicksave.md
 artifacts/
+
+# test-runner worktrees and per-run test output (MAT-T541)
+main-tests/
+main-tests-results/
+main-bisect/
+main-bisect-results/
+milestone-build/
